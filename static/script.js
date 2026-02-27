@@ -4,18 +4,18 @@
  */
 
 // ---- DOM Elements ----
-const chatMessages     = document.getElementById('chat-messages');
-const messageInput     = document.getElementById('message-input');
-const sendBtn          = document.getElementById('btn-send');
-const resetBtn         = document.getElementById('btn-reset');
-const toolsToggleBtn   = document.getElementById('btn-tools-toggle');
-const toolsSidebar     = document.getElementById('tools-sidebar');
-const toolActivity     = document.getElementById('tool-activity');
-const toolCountBadge   = document.getElementById('tool-count');
-const availableTools   = document.getElementById('available-tools');
+const chatMessages = document.getElementById('chat-messages');
+const messageInput = document.getElementById('message-input');
+const sendBtn = document.getElementById('btn-send');
+const resetBtn = document.getElementById('btn-reset');
+const toolsToggleBtn = document.getElementById('btn-tools-toggle');
+const toolsSidebar = document.getElementById('tools-sidebar');
+const toolActivity = document.getElementById('tool-activity');
+const toolCountBadge = document.getElementById('tool-count');
+const availableTools = document.getElementById('available-tools');
 
 let totalToolCalls = 0;
-let isProcessing   = false;
+let isProcessing = false;
 
 // ---- Initialisation ----
 document.addEventListener('DOMContentLoaded', () => {
@@ -116,7 +116,7 @@ async function sendMessage() {
 async function resetConversation() {
     try {
         await fetch('/api/reset', { method: 'POST' });
-    } catch (_) {}
+    } catch (_) { }
 
     // Clear UI
     chatMessages.innerHTML = '';
@@ -173,11 +173,12 @@ async function loadAvailableTools() {
         const data = await res.json();
 
         const iconMap = {
-            calculator:        '🔢',
-            web_search:        '🔍',
-            get_weather:       '🌤️',
-            get_datetime:      '🕒',
-            wikipedia_search:  '📖',
+            calculator: '🔢',
+            web_search: '🔍',
+            get_weather: '🌤️',
+            get_datetime: '🕒',
+            wikipedia_search: '📖',
+            google_sheets: '📊',
         };
 
         availableTools.innerHTML = data.tools.map(t => `

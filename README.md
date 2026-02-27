@@ -20,6 +20,8 @@ pip install -r requirements.txt
 ```
 
 ### 2. Set Your API Key
+> [!IMPORTANT]
+> You **must** provide your own Google Gemini API key for the agent to function.
 Get a free key from [Google AI Studio](https://aistudio.google.com/apikey), then edit `.env`:
 ```
 GEMINI_API_KEY=your_key_here
